@@ -1,14 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterModule, Routes } from '@angular/router';
+import { LoginComponent } from './login/login';
 
-import { AuthRoutingModule } from './auth-routing-module';
-
+const routes: Routes = [
+  { path: '', component: LoginComponent } // ruta por defecto del módulo
+];
 
 @NgModule({
-  declarations: [],
-  imports: [
-    CommonModule,
-    AuthRoutingModule
-  ]
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
 })
-export class AuthModule { }
+export class AuthModule {}

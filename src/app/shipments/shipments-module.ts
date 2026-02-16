@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { RouterModule } from '@angular/router';
 import { ShipmentsRoutingModule } from './shipments-routing-module';
 
 
@@ -8,6 +8,7 @@ import { ShipmentsRoutingModule } from './shipments-routing-module';
   declarations: [],
   imports: [
     CommonModule,
+    RouterModule,
     ShipmentsRoutingModule
   ]
 })

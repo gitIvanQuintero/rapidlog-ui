@@ -1,21 +1,29 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ShipmentsService } from '../shipments';
+import { Observable } from 'rxjs';
+
+export interface Shipment {
+  id: number;
+  origin: string;
+  destination: string;
+  createdAt: string;
+}
 
 @Component({
   selector: 'app-shipments-list',
-  template: `
-    <h2>Shipments</h2>
-    <ul>
-      <li *ngFor="let s of shipments">{{ s.id }} - {{ s.status }}</li>
-    </ul>
-  `,
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './list.html',
+  styleUrls: ['./list.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListComponent implements OnInit {
-  shipments: any[] = [];
+  shipments$!: Observable<Shipment[]>;
 
   constructor(private service: ShipmentsService) {}
 
   ngOnInit() {
-    this.service.getAll().subscribe((data) => (this.shipments = data as any[]));
+    this.shipments$ = this.service.getAll();
   }
 }

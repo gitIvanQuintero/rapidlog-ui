@@ -1,1 +1,9 @@
-<p>list works!</p>
+<h2>Shipments</h2>
+
+<ul *ngIf="shipments$ | async as shipments; else loading">
+  <li *ngFor="let s of shipments$ | async">{{ s.id }} - {{ s.origin }} → {{ s.destination }}</li>
+</ul>
+
+<ng-template #loading>
+  <p>Cargando envíos...</p>
+</ng-template>
